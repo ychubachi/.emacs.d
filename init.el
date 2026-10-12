@@ -707,8 +707,12 @@
   ;; org-modeに入ったときサイドバーを自動表示する。
   ;; org-sidebar-treeのtreeバッファはorg-modeの間接バッファなので、
   ;; buffer-base-bufferで判定して再帰的な表示を防ぐ。
+  ;; imenu-listはグローバルなminor-modeで表示され続けるので、
+  ;; org-sidebar-treeと二重に表示されないよう明示的に無効化する。
   (org-mode . (lambda ()
                 (unless (buffer-base-buffer)
+                  (when (bound-and-true-p imenu-list-minor-mode)
+                    (imenu-list-minor-mode -1))
                   (org-sidebar-tree))))
   :custom
   (org-sidebar-tree-side 'left))
@@ -1113,14 +1117,11 @@
                      (setq cur-level level)))))
         (cdr root))))
   (defun my/outline-imenu-setup ()
-    "outli-modeの有効/無効に応じてimenuを階層付きインデックスに切り替える。
-また、outli-mode有効化時にimenu-listを自動的に表示する。"
+    "outli-modeの有効/無効に応じてimenuを階層付きインデックスに切り替える。"
     (setq-local imenu-create-index-function
                 (if outli-mode
                     #'my/outline-imenu-create-index
-                  #'imenu-default-create-index-function))
-    (when outli-mode
-      (imenu-list-minor-mode 1))))
+                  #'imenu-default-create-index-function))))
 
 ;;;; imenu-list - アウトライン（見出し）を別ウィンドウに表示
 ;; outliがimenu-generic-expressionを設定するので、imenu経由のこのパッケージで
