@@ -829,16 +829,6 @@
   (when (eq system-type 'windows-nt)
     (setq org-download-screenshot-method "magick convert clipboard: %s")))
 
-;;;; visual-fill-column - org-modeでの折返し表示
-(use-package visual-fill-column
-  :ensure t
-  :hook (org-mode . visual-fill-column-mode)
-  :bind (("C-c q" . visual-fill-column-mode)
-         (:map visual-fill-column-mode-map
-               ("C-a" . beginning-of-visual-line)
-               ("C-e" . end-of-visual-line)
-               ("C-k" . kill-visual-line))))
-
 ;;;; ob-plantuml - PlantUMLによる図表生成
 (use-package ob-plantuml
   :ensure nil ; org-babel 内蔵の plantuml 統合を使用
@@ -1446,7 +1436,7 @@ _~_: modified
   :ensure t
   :commands free-keys)
 
-;;;; 未検討（保留）
+;;; 未検討（保留）
 
 ;; (use-package display-fill-column-indicator
 ;;   :hook
@@ -1479,6 +1469,9 @@ _~_: modified
 ;;   (setq whitespace-space-regexp "\\(\u3000+\\)")
 ;;   (global-whitespace-mode t))
 
+;; ;;; moody - Tabs and ribbons for the mode line
+;; ;; https://github.com/tarsius/moody
+
 ;; (use-package moody
 ;;   :config
 ;;   (setq x-underline-at-descent-line t)
@@ -1490,7 +1483,35 @@ _~_: modified
 ;;   :config
 ;;   (add-hook 'find-file-hook (lambda () (ruler-mode 1))))
 
-;;;; 要確認 - 本人に利用状況を確認してから移植/削除を決める
+;;; 不使用
+
+;;;; visual-fill-column - org-modeでの折返し表示
+
+;; - HTML等にExportすると改行コードで空白が出力されるため、画面上でのみ折り返しする
+;; - フィルターで回避する設定が利用できるため、不要。
+
+;; - 例
+
+;; (defun my/org-export-remove-cjk-spaces (text backend info)
+;;   "HTML エクスポート時に CJK 文字間の改行（および空白）を削除して余計なスペースが入らないようにする。"
+;;   (if (org-export-derived-backend-p backend 'html)
+;;       (let ((cjk "\\(?:\\cc\\|\\ck\\|\\ch\\|\\cA\\|\\cK\\|\\cC\\|\\cH\\|\\cj\\)"))
+;;         (replace-regexp-in-string
+;;          (format "\\(%s\\)\n[ \t]*\\(%s\\)" cjk cjk)
+;;          "\\1\\2" text))
+;;     text))
+;;
+;; (add-to-list 'org-export-filter-plain-text-functions
+;;              'my/org-export-remove-cjk-spaces)
+
+;; (use-package visual-fill-column
+;;   :ensure t
+;;   :hook (org-mode . visual-fill-column-mode)
+;;   :bind (("C-c q" . visual-fill-column-mode)
+;;          (:map visual-fill-column-mode-map
+;;                ("C-a" . beginning-of-visual-line)
+;;                ("C-e" . end-of-visual-line)
+;;                ("C-k" . kill-visual-line))))
 
 ;; org-publish-project-alist (chubachi.net向け) - SCP経由のpublishを今も使うか
 ;; 「Orgモードの設定」節のmy/org-publish-current-siteは汎用の別方式
