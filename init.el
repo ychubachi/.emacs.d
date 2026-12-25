@@ -171,6 +171,7 @@
 
   :hook
   (before-save . delete-trailing-whitespace)
+  (text-mode . turn-on-auto-fill)
 
   :init
   ;; (keyboard-translate ?\C-h ?\C-?)
